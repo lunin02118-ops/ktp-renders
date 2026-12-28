@@ -75,7 +75,7 @@ td{display:block;padding:0;border:0;width:auto!important}.im,.ch{grid-column:1/-
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const V='282031',ST={new:'Новый рендер от 28.12, на проверке',acc:'Рендер принят 28.12',pdm:'Рендер из PDM',none:'Рендера нет',komp:'Компоновка, новый рендер от 28.12'};
+const V='282047',ST={new:'Новый рендер от 28.12, на проверке',acc:'Рендер принят 28.12',pdm:'Рендер из PDM',none:'Рендера нет',komp:'Компоновка, новый рендер от 28.12'};
 let D=[],B={ok:{},ms:{}},cur=0,shot=0,list=[],me='',cid='',last='',dr={},after=null;
 try{me=localStorage.ktpMe||'';cid=localStorage.ktpCid||'';dr=JSON.parse(localStorage.ktpDr||'{}')}catch(e){}
 if(!/^[a-z0-9]{16,40}$/.test(cid)){cid=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.ktpCid=cid}catch(e){}}
