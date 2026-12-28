@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Рендеры КТП 1 и КТП 2</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef5f0);--dim:light-dark(#56605a,#a3b3a9);--line:light-dark(#dfe5e1,#22372b);--mist:light-dark(#eafaf2,#10251a);--band:#006b3f;--go:light-dark(#007a48,#3ddc94);--bad:light-dark(#b3261e,#ff9086);--badbg:light-dark(#fdecea,#341512);--warn:light-dark(#fff3cf,#33290a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
+header{background:var(--band);color:#fff;padding:26px max(20px,calc((100vw - 1400px)/2)) 24px}
+h1{margin:0 0 18px;font-size:clamp(28px,4vw,42px);line-height:1.05;font-weight:600;letter-spacing:-.02em}
+.sum{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:end}
+.sum div{font-size:14px}.sum b{display:block;font-size:34px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.sum .bar{flex:1 1 220px;height:12px;background:#ffffff33;align-self:center;display:flex}.bar i{display:block;background:#fff}.bar i+i{background:#ffb4ab}
+#start{background:#fff;color:#00492b;border:0;min-height:48px;padding:0 22px;font-weight:600}
+main{padding:0 max(20px,calc((100vw - 1400px)/2)) 60px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding:16px 0}
+.tools a{display:inline-flex;align-items:center;color:inherit;text-decoration:none}.tools input,.tools select,.tools button,.tools a{min-height:44px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.tools input{flex:1 1 240px}
+#msg{margin:0;padding:10px 14px;background:var(--warn)}#msg:empty{display:none}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;font-size:14px;color:var(--dim);padding:8px 14px 8px 0}
+td{vertical-align:top;padding:16px 14px 18px 0;border-top:1px solid var(--line)}
+.no{width:56px;font-variant-numeric:tabular-nums;font-size:14px;color:var(--dim)}
+td.im{width:44%}td.nm{width:27%}
+.grp td{background:var(--mist);padding:9px 14px;font-weight:600;border:0}
+.big{display:block;width:100%;border:0;padding:0;background:#fff;aspect-ratio:4/3;overflow:hidden}
+.big img,.pr img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.pr button{border:0;padding:0;background:#fff;width:100%;aspect-ratio:1;display:block}
+.pr small,.none{color:var(--dim);font-size:14px}
+.none{background:var(--mist);padding:16px;display:block}
+.th{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.th button{width:64px;height:48px;border:1px solid var(--line);padding:0;background:#fff no-repeat}
+.nm b{display:block;font-weight:600;line-height:1.25;margin-bottom:6px}
+.nm span{display:block;font-size:14px;overflow-wrap:anywhere}.nm .rf{color:var(--dim);margin-top:6px}.nm .c{font-size:15px;font-weight:500}
+.note{margin:10px 0 0;padding:8px 10px;background:var(--warn);font-size:14px}
+.st{font-size:14px;color:var(--dim);margin:0 0 8px}
+.v{display:flex;flex-wrap:wrap;gap:6px}
+.v button{flex:1 0 auto;min-height:44px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-weight:500;font-size:15px}
+.v .ok[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.v .no2[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}
+textarea{display:block;width:100%;min-height:76px;margin-top:8px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);font-size:16px;resize:vertical}
+.ms{list-style:none;margin:10px 0 0;padding:0}.ms li{background:var(--badbg);padding:8px 10px;margin-top:6px;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}.ms li.dn{background:var(--mist)}
+.ms small{display:block;color:var(--dim);font-size:13px;white-space:normal}.ms button{border:0;background:none;padding:0;color:var(--dim);text-decoration:underline;font-size:13px;min-height:24px}
+.vt{font-size:14px;margin:6px 0 0;color:var(--go)}.vt:empty{display:none}.v .snd{background:var(--ink);color:var(--bg);border-color:var(--ink);margin-top:6px}
+#nm{width:min(420px,92vw);height:auto;margin:auto;padding:22px;border:1px solid var(--line)}#nm h2{margin:0 0 12px;font-size:22px}#nm input{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);background:var(--bg)}#nm button{margin-top:12px;min-height:46px;width:100%;border:0;background:var(--band);color:#fff;font-weight:600}
+#me{min-height:44px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--bg);color:var(--ink)}
+.dl{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 330px;height:100%}
+.dl>div{padding:14px 20px}
+.top{grid-column:1/-1;display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line)}
+.top h2{margin:0;font-size:20px;line-height:1.2;font-weight:600;flex:1}.top button,.nav button{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
+.view{background:#fff;display:grid;place-items:center;overflow:hidden}.view img{max-width:100%;max-height:100%;object-fit:contain}
+.side{overflow:auto;border-left:1px solid var(--line)}.side>img{width:100%;max-height:300px;object-fit:contain;background:#fff;display:block}
+.nav{display:flex;gap:10px;align-items:center;grid-column:1/-1;border-top:1px solid var(--line)}.nav .th{flex:1;margin:0;flex-wrap:nowrap;overflow-x:auto}.nav .th button{flex:none;width:80px;height:60px;min-width:0;min-height:0;padding:0;background-color:#fff}.th button[aria-current=true]{outline:3px solid var(--go);outline-offset:-3px}
+@media(max-width:860px){
+table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px;padding:16px 0;border-top:1px solid var(--line)}
+td{display:block;padding:0;border:0;width:auto!important}.im,.ch{grid-column:1/-1}.im{order:1}.nm{order:2;padding-top:12px}.pr{order:3;padding-top:12px}.ch{order:4;padding-top:12px}.no{display:none}
+.grp{display:block;padding:0}.dl{grid-template:auto minmax(0,46vh) minmax(0,1fr) auto/minmax(0,1fr)}.side{border:0}.dl>div{padding:10px 14px}.nav{flex-wrap:wrap}.nav .th{order:-1;flex:1 0 100%}.nav>button{flex:1}}
+</style></head><body>
+<header><h1>Рендеры КТП 1 и КТП 2</h1>
+<div class="sum"><div><b id="nAll">0</b>изделий</div><div><b id="nOk">0</b>проверили вы</div><div><b id="nLeft">0</b>осталось вам</div><div><b id="nBad">0</b>с замечаниями</div><div class="bar" aria-hidden="true"><i id="b1"></i></div><button id="start">Проверять подряд</button></div></header>
+<main><div class="tools">
+<input id="q" type="search" placeholder="Шифр, артикул или название" aria-label="Поиск">
+<select id="fk" aria-label="Реестр"><option value="">КТП 1 и КТП 2</option><option value="1">КТП 1</option><option value="2">КТП 2</option></select>
+<select id="fs" aria-label="Состояние"><option value="">Все изделия</option><option value="left">Я ещё не проверил</option><option value="bad">С замечаниями</option><option value="ok">Отмечены «Верно»</option><option value="new">Новые рендеры 28.12</option></select>
+<button id="copy">Скопировать мои отметки</button></div>
+<p id="msg" role="status">Загружаю список…</p>
+<table><thead><tr><th>№</th><th>Рендер</th><th>Изделие</th><th>Проверка</th></tr></thead><tbody id="tb"></tbody></table></main>
+<dialog id="dg" aria-label="Просмотр изделия"><div class="dl"><div class="top"><h2 id="dt"></h2><button id="dx">Закрыть</button></div><div class="view"><img id="dv" alt=""></div><div class="side" id="ds"></div><div class="nav"><button id="dp">← Назад</button><div class="th" id="dh"></div><button id="dn">Дальше →</button></div></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const V='281808',ST={new:'Новый рендер от 28.12, на проверке',acc:'Рендер принят 28.12',pdm:'Рендер из PDM',none:'Рендера нет',komp:'Компоновка, новый рендер от 28.12'};
+let D=[],B={ok:{},ms:{}},cur=0,shot=0,list=[],me='',cid='',last='',dr={},after=null;
+try{me=localStorage.ktpMe||'';cid=localStorage.ktpCid||'';dr=JSON.parse(localStorage.ktpDr||'{}')}catch(e){}
+if(!/^[a-z0-9]{16,40}$/.test(cid)){cid=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.ktpCid=cid}catch(e){}}
+const sid=d=>d.ktp+'-'+d.key.replaceAll('_','-'),oks=k=>B.ok[k]||[],msg=k=>B.ms[k]||[],opn=k=>msg(k).filter(m=>!m.done),mine=d=>d.src==='acc'||oks(d.key).some(x=>x.mine)||msg(d.key).some(x=>x.mine);
+const say=s=>{$('msg').textContent=s},when=t=>{const m=/^\d+-(\d+)-(\d+)T(\d+:\d+)/.exec(t);return m?`${m[2]}.${m[1]} ${m[3]}`:''};
+const thumbs=d=>d.img.length>1?d.img.map((x,i)=>`<button data-i="${i}" title="${E(x[1])}" aria-label="${E(x[1])}" style="background-image:url('s/${sid(d)}.jpg?v=${V}');background-size:${d.img.length*100}% 100%;background-position:${i*100/(d.img.length-1)}% 0"></button>`).join(''):'';
+const votes=k=>{const a=oks(k).map(x=>x.who);return a.length?'Верно: '+a.map(E).join(', '):''};
+const msgs=k=>msg(k).map(m=>`<li class="${m.done?'dn':''}">${E(m.text)}<small>${E(m.who)}, ${when(m.at)}${m.done?' · исправлено':''} ${m.mine&&!m.done?`<button data-del="${+m.id}">Удалить</button>`:''}</small></li>`).join('');
+const checks=(d,p)=>`<div class="v"><button class="ok" data-v="ok" aria-pressed="${oks(d.key).some(x=>x.mine)}">Верно</button></div><p class="vt">${votes(d.key)}</p><ul class="ms">${msgs(d.key)}</ul><textarea id="${p}${E(d.key)}-${d.ktp}" aria-label="Замечание" maxlength="2000" placeholder="Напишите замечание">${E(dr[d.key]||'')}</textarea><div class="v"><button class="snd" data-snd="1">Сохранить замечание</button></div>`;
+const info=d=>`<b>${E(d.name)}</b><span class="c">${E(d.code)}</span>${d.size?`<span>${E(d.size)}</span>`:''}${d.edge?`<span>Кромка: ${E(d.edge)}</span>`:''}`;
+const row=d=>`<tr data-k="${E(d.key)}" data-n="${d.n}"><td class="no">${E(d.no)}</td><td class="im">${d.img.length?`<button class="big" data-i="0"><img loading="lazy" src="f/${d.img[0][0]}?v=${V}" alt="${E(d.name)}"></button><div class="th">${thumbs(d)}</div>`:`<span class="none">Рендера нет.</span>`}</td><td class="nm">${info(d)}</td><td class="ch"><p class="st">${ST[d.src]}</p>${checks(d,'t-')}</td></tr>`;
+const fit=d=>{const q=$('q').value.trim().toLowerCase(),k=$('fk').value,s=$('fs').value;
+ if(k&&d.ktp!=k)return 0;if(q&&!(d.name+' '+d.code+' '+d.art+' '+d.sheet).toLowerCase().includes(q))return 0;
+ return !s||(s==='left'?!mine(d):s==='bad'?opn(d.key).length>0:s==='ok'?oks(d.key).length>0:d.src===s)};
+const nums=()=>{const a=[...new Map(D.map(d=>[d.key,d])).values()],n=a.length,o=a.filter(mine).length;$('nAll').textContent=n;$('nOk').textContent=o;$('nLeft').textContent=n-o;$('nBad').textContent=a.filter(d=>opn(d.key).length).length;$('b1').style.width=o*100/(n||1)+'%'};
+const draw=()=>{list=D.filter(fit);let g='';$('tb').innerHTML=list.map(d=>{const t='КТП '+d.ktp+' · '+d.sheet,h=t!==g?`<tr class="grp"><td colspan="4">${E(t)}</td></tr>`:'';g=t;return h+row(d)}).join('')||'<tr class="grp"><td colspan="4">По этому фильтру ничего нет</td></tr>';nums();try{localStorage.ktpF=JSON.stringify([$('q').value,$('fk').value,$('fs').value])}catch(e){}};
+const paint=()=>{for(const r of document.querySelectorAll('[data-k]')){const k=r.dataset.k,o=r.querySelector('[data-v]');if(!o)continue;o.setAttribute('aria-pressed',oks(k).some(x=>x.mine));const a=r.querySelector('.vt'),b=r.querySelector('.ms'),x=votes(k),y=msgs(k);if(a.innerHTML!==x)a.innerHTML=x;if(b.dataset.h!==y){b.innerHTML=y;b.dataset.h=y}}nums()};
+const load=async()=>{try{B=JSON.parse(localStorage.ktpB||'0')||B}catch(e){}paint()};
+const post=async b=>{const o=B.ok,m=B.ms,k=b.k;
+ if(b.t==='ok')o[k]=[{who:'вы',mine:true}];else if(b.t==='unok')delete o[k];
+ else if(b.t==='msg')(m[k]=m[k]||[]).push({id:Date.now(),text:b.text,who:'вы',mine:true,done:false,at:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString()});
+ else if(b.t==='del'){m[k]=msg(k).filter(x=>x.id!==b.ref);if(!m[k].length)delete m[k]}
+ try{localStorage.ktpB=JSON.stringify(B);say('')}catch(e){say('Браузер не даёт сохранить отметку. Скопируйте отметки до закрытия страницы.')}
+ paint();return true};
+const named=f=>f();
+$('copy').onclick=async()=>{const u=[...new Map(D.map(d=>[d.key,d])).values()],a=u.filter(d=>oks(d.key).length),b=u.filter(d=>msg(d.key).length);
+ if(!a.length&&!b.length)return say('Отметок пока нет.');
+ const t='Рендеры КТП, отметки\n\nВерно ('+a.length+'): '+(a.map(d=>d.code).join('; ')||'нет')+'\n\nЗамечания ('+b.length+'):\n'+(b.map(d=>d.code+' – '+msg(d.key).map(x=>x.text).join(' / ')).join('\n')||'нет');
+ try{await navigator.clipboard.writeText(t);say('Отметки скопированы: верно '+a.length+', с замечаниями '+b.length+'. Вставьте их в чат.')}catch(e){prompt('Скопируйте текст:',t)}};
+const vote=k=>{const on=oks(k).some(x=>x.mine);return post({k,t:on?'unok':'ok'}).then(r=>r&&!on)};
+const send=async r=>{const k=r.dataset.k,t=r.querySelector('textarea'),v=t.value.trim();if(!v)return t.focus(),false;if(!await post({k,t:'msg',text:v}))return false;keep(k,'');return true};
+const keep=(k,v,src)=>{v?dr[k]=v:delete dr[k];try{localStorage.ktpDr=JSON.stringify(dr)}catch(e){}for(const r of document.querySelectorAll('[data-k]'))if(r.dataset.k===k){const t=r.querySelector('textarea');if(t&&t!==src)t.value=v}};
+document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')keep(e.target.closest('[data-k]').dataset.k,e.target.value,e.target)});
+const act=(b,r,side)=>{if(b.dataset.v){named(()=>vote(r.dataset.k).then(on=>{if(on&&side)setTimeout(()=>go(1),250)}));return true}if(b.dataset.snd){named(()=>send(r));return true}if(b.dataset.del){post({k:r.dataset.k,t:'del',ref:+b.dataset.del});return true}return false};
+const open=(n,i=0)=>{cur=n;shot=i;const d=list[n];if(!d)return;$('dt').textContent=`№ ${d.no} · ${d.code}`;$('ds').dataset.k=d.key;$('ds').innerHTML=`<div class="nm" style="padding:12px 0">${info(d)}</div><p class="st">${ST[d.src]}</p>`+checks(d,'d-');$('ds').scrollTop=0;$('dh').innerHTML=thumbs(d);show();if(!$('dg').open)$('dg').showModal()};
+const show=()=>{const d=list[cur],x=d.img[shot],u=x?'f/'+x[0]:'';if(u)$('dv').src=u+'?v='+V;else $('dv').removeAttribute('src');$('dv').alt=x?x[1]:'';[...$('dh').children].forEach((b,i)=>b.setAttribute('aria-current',i===shot))};
+const go=s=>{const n=cur+s;n>=0&&n<list.length?open(n):$('dg').close()};
+$('tb').addEventListener('click',e=>{const r=e.target.closest('[data-k]'),b=e.target.closest('button');if(!r||!b||act(b,r,0))return;open(list.findIndex(d=>d.key===r.dataset.k&&String(d.n)===r.dataset.n),+(b.dataset.i||0))});
+$('ds').addEventListener('click',e=>{const b=e.target.closest('button');b&&act(b,$('ds'),1)});
+$('dh').addEventListener('click',e=>{const b=e.target.closest('button');if(b){shot=+b.dataset.i;show()}});
+$('dp').onclick=()=>go(-1);$('dn').onclick=()=>go(1);$('dx').onclick=()=>$('dg').close();
+$('dg').addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const n=list[cur].img.length;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowDown'&&n){e.preventDefault();shot=(shot+1)%n;show()}else if(e.key==='ArrowUp'&&n){e.preventDefault();shot=(shot+n-1)%n;show()}});
+$('start').onclick=()=>{const n=list.findIndex(d=>!mine(d));list.length&&open(n<0?0:n)};
+for(const i of['q','fk','fs'])$(i).addEventListener('input',draw);
+(async()=>{try{const f=JSON.parse(localStorage.ktpF||'[]');['q','fk','fs'].forEach((i,n)=>f[n]&&($(i).value=f[n]))}catch(e){}
+ try{D=(await(await fetch('data.json')).json()).map((d,n)=>({...d,n}));say('')}catch(e){return say('Список не загрузился. Обновите страницу.')}
+ await load();draw();})();
+}
+</script></body></html>
