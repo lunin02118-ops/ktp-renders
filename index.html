@@ -75,7 +75,7 @@ td{display:block;padding:0;border:0;width:auto!important}.im,.ch{grid-column:1/-
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const V='282018',ST={new:'Новый рендер от 28.12, на проверке',acc:'Рендер принят 28.12',pdm:'Рендер из PDM',none:'Рендера нет',komp:'Компоновка, новый рендер от 28.12'};
+const V='282031',ST={new:'Новый рендер от 28.12, на проверке',acc:'Рендер принят 28.12',pdm:'Рендер из PDM',none:'Рендера нет',komp:'Компоновка, новый рендер от 28.12'};
 let D=[],B={ok:{},ms:{}},cur=0,shot=0,list=[],me='',cid='',last='',dr={},after=null;
 try{me=localStorage.ktpMe||'';cid=localStorage.ktpCid||'';dr=JSON.parse(localStorage.ktpDr||'{}')}catch(e){}
 if(!/^[a-z0-9]{16,40}$/.test(cid)){cid=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.ktpCid=cid}catch(e){}}
@@ -86,7 +86,7 @@ const votes=k=>{const a=oks(k).map(x=>x.who);return a.length?'Верно: '+a.ma
 const msgs=k=>msg(k).map(m=>`<li class="${m.done?'dn':''}">${E(m.text)}<small>${E(m.who)}, ${when(m.at)}${m.done?' · исправлено':''} ${m.mine&&!m.done?`<button data-del="${+m.id}">Удалить</button>`:''}</small></li>`).join('');
 const checks=(d,p)=>`<div class="v"><button class="ok" data-v="ok" aria-pressed="${oks(d.key).some(x=>x.mine)}">Верно</button></div><p class="vt">${votes(d.key)}</p><ul class="ms">${msgs(d.key)}</ul><textarea id="${p}${E(d.key)}-${d.ktp}" aria-label="Замечание" maxlength="2000" placeholder="Напишите замечание">${E(dr[d.key]||'')}</textarea><div class="v"><button class="snd" data-snd="1">Сохранить замечание</button></div>`;
 const info=d=>`<b>${E(d.name)}</b><span class="c">${E(d.code)}</span>${d.size?`<span>${E(d.size)}</span>`:''}${d.edge?`<span>Кромка: ${E(d.edge)}</span>`:''}`;
-const row=d=>`<tr data-k="${E(d.key)}" data-n="${d.n}"><td class="no">${E(d.no)}</td><td class="im">${d.img.length?`<button class="big" data-i="0"><img loading="lazy" src="f/${d.img[0][0]}?v=${V}" alt="${E(d.name)}"></button><div class="th">${thumbs(d)}</div>`:`<span class="none">Рендера нет.</span>`}</td><td class="nm">${info(d)}</td><td class="ch"><p class="st">${(d.fresh?'Снят заново вечером 28.12, ждёт приёмки':ST[d.src])}</p>${checks(d,'t-')}</td></tr>`;
+const row=d=>`<tr data-k="${E(d.key)}" data-n="${d.n}"><td class="no">${E(d.no)}</td><td class="im">${d.img.length?`<button class="big" data-i="0"><img loading="lazy" src="f/${d.img[0][0]}?v=${V}" alt="${E(d.name)}"></button><div class="th">${thumbs(d)}</div>`:`<span class="none">Рендера нет.</span>`}</td><td class="nm">${info(d)}</td><td class="ch"><p class="st">${(d.fresh===2?'Кадры парты или стула сняты заново вечером 28.12, общий кадр комплекта прежний':d.fresh?'Снят заново вечером 28.12, ждёт приёмки':ST[d.src])}</p>${checks(d,'t-')}</td></tr>`;
 const fit=d=>{const q=$('q').value.trim().toLowerCase(),k=$('fk').value,s=$('fs').value;
  if(k&&d.ktp!=k)return 0;if(q&&!(d.name+' '+d.code+' '+d.art+' '+d.sheet).toLowerCase().includes(q))return 0;
  return !s||(s==='fresh'?!!d.fresh:s==='left'?!mine(d):s==='bad'?opn(d.key).length>0:s==='ok'?oks(d.key).length>0:d.src===s)};
@@ -110,7 +110,7 @@ const send=async r=>{const k=r.dataset.k,t=r.querySelector('textarea'),v=t.value
 const keep=(k,v,src)=>{v?dr[k]=v:delete dr[k];try{localStorage.ktpDr=JSON.stringify(dr)}catch(e){}for(const r of document.querySelectorAll('[data-k]'))if(r.dataset.k===k){const t=r.querySelector('textarea');if(t&&t!==src)t.value=v}};
 document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')keep(e.target.closest('[data-k]').dataset.k,e.target.value,e.target)});
 const act=(b,r,side)=>{if(b.dataset.v){named(()=>vote(r.dataset.k).then(on=>{if(on&&side)setTimeout(()=>go(1),250)}));return true}if(b.dataset.snd){named(()=>send(r));return true}if(b.dataset.del){post({k:r.dataset.k,t:'del',ref:+b.dataset.del});return true}return false};
-const open=(n,i=0)=>{cur=n;shot=i;const d=list[n];if(!d)return;$('dt').textContent=`№ ${d.no} · ${d.code}`;$('ds').dataset.k=d.key;$('ds').innerHTML=`<div class="nm" style="padding:12px 0">${info(d)}</div><p class="st">${(d.fresh?'Снят заново вечером 28.12, ждёт приёмки':ST[d.src])}</p>`+checks(d,'d-');$('ds').scrollTop=0;$('dh').innerHTML=thumbs(d);show();if(!$('dg').open)$('dg').showModal()};
+const open=(n,i=0)=>{cur=n;shot=i;const d=list[n];if(!d)return;$('dt').textContent=`№ ${d.no} · ${d.code}`;$('ds').dataset.k=d.key;$('ds').innerHTML=`<div class="nm" style="padding:12px 0">${info(d)}</div><p class="st">${(d.fresh===2?'Кадры парты или стула сняты заново вечером 28.12, общий кадр комплекта прежний':d.fresh?'Снят заново вечером 28.12, ждёт приёмки':ST[d.src])}</p>`+checks(d,'d-');$('ds').scrollTop=0;$('dh').innerHTML=thumbs(d);show();if(!$('dg').open)$('dg').showModal()};
 const show=()=>{const d=list[cur],x=d.img[shot],u=x?'f/'+x[0]:'';if(u)$('dv').src=u+'?v='+V;else $('dv').removeAttribute('src');$('dv').alt=x?x[1]:'';[...$('dh').children].forEach((b,i)=>b.setAttribute('aria-current',i===shot))};
 const go=s=>{const n=cur+s;n>=0&&n<list.length?open(n):$('dg').close()};
 $('tb').addEventListener('click',e=>{const r=e.target.closest('[data-k]'),b=e.target.closest('button');if(!r||!b||act(b,r,0))return;open(list.findIndex(d=>d.key===r.dataset.k&&String(d.n)===r.dataset.n),+(b.dataset.i||0))});
