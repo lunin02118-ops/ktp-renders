@@ -44,6 +44,7 @@ td.im{width:44%}td.nm{width:27%}
 .v .ok[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
 .v .no2[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}
 textarea{display:block;width:100%;min-height:76px;margin-top:8px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);font-size:16px;resize:vertical}
+#cnt{margin:0 0 12px;padding:10px 14px;background:var(--warn);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}#cnt[hidden]{display:none}#cnt button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:600}
 .ms{list-style:none;margin:10px 0 0;padding:0}.ms li{background:var(--badbg);padding:8px 10px;margin-top:6px;font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}.ms li.dn{background:var(--mist)}
 .ms small{display:block;color:var(--dim);font-size:13px;white-space:normal}.ms button{border:0;background:none;padding:0;color:var(--dim);text-decoration:underline;font-size:13px;min-height:24px}
 .vt{font-size:14px;margin:6px 0 0;color:var(--go)}.vt:empty{display:none}.v .snd{background:var(--ink);color:var(--bg);border-color:var(--ink);margin-top:6px}
@@ -65,17 +66,18 @@ td{display:block;padding:0;border:0;width:auto!important}.im,.ch{grid-column:1/-
 <header><h1>Рендеры КТП 1 и КТП 2</h1>
 <div class="sum"><div><b id="nAll">0</b>изделий</div><div><b id="nOk">0</b>проверили вы</div><div><b id="nLeft">0</b>осталось вам</div><div><b id="nBad">0</b>с замечаниями</div><div class="bar" aria-hidden="true"><i id="b1"></i></div><button id="start">Проверять подряд</button></div></header>
 <main><div class="tools">
-<input id="q" type="search" placeholder="Шифр, артикул или название" aria-label="Поиск">
-<select id="fk" aria-label="Реестр"><option value="">КТП 1 и КТП 2</option><option value="1">КТП 1</option><option value="2">КТП 2</option></select>
-<select id="fs" aria-label="Состояние"><option value="">Все изделия</option><option value="fresh">Сняты заново вечером 28.12</option><option value="left">Я ещё не проверил</option><option value="bad">С замечаниями</option><option value="ok">Отмечены «Верно»</option><option value="new">Новые рендеры 28.12</option></select>
+<input id="q" autocomplete="off" type="search" placeholder="Шифр, артикул или название" aria-label="Поиск">
+<select id="fk" autocomplete="off" aria-label="Реестр"><option value="">КТП 1 и КТП 2</option><option value="1">КТП 1</option><option value="2">КТП 2</option></select>
+<select id="fs" autocomplete="off" aria-label="Состояние"><option value="">Все изделия</option><option value="fresh">Сняты заново вечером 28.12</option><option value="left">Я ещё не проверил</option><option value="bad">С замечаниями</option><option value="ok">Отмечены «Верно»</option><option value="new">Новые рендеры 28.12</option></select>
 <button id="copy">Скопировать мои отметки</button></div>
 <p id="msg" role="status">Загружаю список…</p>
+<div id="cnt" role="status" hidden><span id="cn"></span><button id="all">Показать все</button></div>
 <table><thead><tr><th>№</th><th>Рендер</th><th>Изделие</th><th>Проверка</th></tr></thead><tbody id="tb"></tbody></table></main>
 <dialog id="dg" aria-label="Просмотр изделия"><div class="dl"><div class="top"><h2 id="dt"></h2><button id="dx">Закрыть</button></div><div class="view"><img id="dv" alt=""></div><div class="side" id="ds"></div><div class="nav"><button id="dp">← Назад</button><div class="th" id="dh"></div><button id="dn">Дальше →</button></div></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const V='282200',ST={new:'Новый рендер от 28.12',acc:'Рендер',pdm:'Рендер',none:'Рендера нет',komp:'Компоновка, новый рендер от 28.12'};
+const V='282318',ST={new:'Новый рендер от 28.12',acc:'Рендер',pdm:'Рендер',none:'Рендера нет',komp:'Компоновка, новый рендер от 28.12'};
 let D=[],B={ok:{},ms:{}},cur=0,shot=0,list=[],me='',cid='',last='',dr={},after=null;
 try{me=localStorage.ktpMe||'';cid=localStorage.ktpCid||'';dr=JSON.parse(localStorage.ktpDr||'{}')}catch(e){}
 if(!/^[a-z0-9]{16,40}$/.test(cid)){cid=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.ktpCid=cid}catch(e){}}
@@ -91,7 +93,9 @@ const fit=d=>{const q=$('q').value.trim().toLowerCase(),k=$('fk').value,s=$('fs'
  if(k&&d.ktp!=k)return 0;if(q&&!(d.name+' '+d.code+' '+d.art+' '+d.sheet).toLowerCase().includes(q))return 0;
  return !s||(s==='fresh'?!!d.fresh:s==='left'?!mine(d):s==='bad'?opn(d.key).length>0:s==='ok'?oks(d.key).length>0:d.src===s)};
 const nums=()=>{const a=[...new Map(D.map(d=>[d.key,d])).values()],n=a.length,o=a.filter(mine).length;$('nAll').textContent=n;$('nOk').textContent=o;$('nLeft').textContent=n-o;$('nBad').textContent=a.filter(d=>opn(d.key).length).length;$('b1').style.width=o*100/(n||1)+'%'};
-const draw=()=>{list=D.filter(fit);let g='';$('tb').innerHTML=list.map(d=>{const t='КТП '+d.ktp+' · '+d.sheet,h=t!==g?`<tr class="grp"><td colspan="4">${E(t)}</td></tr>`:'';g=t;return h+row(d)}).join('')||'<tr class="grp"><td colspan="4">По этому фильтру ничего нет</td></tr>';nums();try{localStorage.ktpF=JSON.stringify([$('q').value,$('fk').value,$('fs').value])}catch(e){}};
+const draw=()=>{list=D.filter(fit);let g='';$('tb').innerHTML=list.map(d=>{const t='КТП '+d.ktp+' · '+d.sheet,h=t!==g?`<tr class="grp"><td colspan="4">${E(t)}</td></tr>`:'';g=t;return h+row(d)}).join('')||'<tr class="grp"><td colspan="4">По этому фильтру ничего нет</td></tr>';nums();$('cn').textContent=`Показано ${list.length} из ${D.length}`;$('cnt').hidden=list.length===D.length};
+const start=()=>{$('q').value='';$('fk').value='';$('fs').value=location.hash==='#new'?'fresh':''};   // фильтр не запоминаем: обычный адрес всегда показывает всё
+$('all').onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);start();draw()};addEventListener('hashchange',()=>{start();draw()});addEventListener('pageshow',e=>{if(e.persisted){start();draw()}});
 const paint=()=>{for(const r of document.querySelectorAll('[data-k]')){const k=r.dataset.k,o=r.querySelector('[data-v]');if(!o)continue;o.setAttribute('aria-pressed',oks(k).some(x=>x.mine));const a=r.querySelector('.vt'),b=r.querySelector('.ms'),x=votes(k),y=msgs(k);if(a.innerHTML!==x)a.innerHTML=x;if(b.dataset.h!==y){b.innerHTML=y;b.dataset.h=y}}nums()};
 const load=async()=>{try{B=JSON.parse(localStorage.ktpB||'0')||B}catch(e){}paint()};
 const post=async b=>{const o=B.ok,m=B.ms,k=b.k;
@@ -120,8 +124,7 @@ $('dp').onclick=()=>go(-1);$('dn').onclick=()=>go(1);$('dx').onclick=()=>$('dg')
 $('dg').addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const n=list[cur].img.length;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowDown'&&n){e.preventDefault();shot=(shot+1)%n;show()}else if(e.key==='ArrowUp'&&n){e.preventDefault();shot=(shot+n-1)%n;show()}});
 $('start').onclick=()=>{const n=list.findIndex(d=>!mine(d));list.length&&open(n<0?0:n)};
 for(const i of['q','fk','fs'])$(i).addEventListener('input',draw);
-(async()=>{try{const f=JSON.parse(localStorage.ktpF||'[]');['q','fk','fs'].forEach((i,n)=>f[n]&&($(i).value=f[n]))}catch(e){}
- if(location.hash==='#new'){$('q').value='';$('fk').value='';$('fs').value='fresh'}
+(async()=>{start();try{localStorage.removeItem('ktpF')}catch(e){}
  try{D=(await(await fetch('data.json')).json()).map((d,n)=>({...d,n}));say('')}catch(e){return say('Список не загрузился. Обновите страницу.')}
  await load();draw();})();
 }
